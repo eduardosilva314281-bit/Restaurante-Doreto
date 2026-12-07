@@ -1,0 +1,110 @@
+﻿/* Estilos — Restaurante Doretos */
+/* ADR 0002: desktop first, #0e13a4, fundo creme, texto marrom, rodapé escuro */
+/* Fontes do sistema: títulos serifa, corpo sans-serif */
+
+:root {
+  --cor-principal: #0e13a4;
+  --cor-principal-escura: #0b0e7a;
+  --fundo-creme: #fdfaf5;
+  --texto-marrom: #4a3728;
+  --texto-claro: #ffffff;
+  --rodape-bg: #2c241e;
+  --destaque: #d4a373;
+  --erro: #b3261e;
+  --cinza-claro: #e8dfd4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--fundo-creme); color: var(--texto-marrom); line-height: 1.6; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+a { color: var(--cor-principal); text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Cabeçalho */
+.cabecalho { position: fixed; top: 0; width: 100%; background: var(--fundo-creme); border-bottom: 1px solid var(--cinza-claro); z-index: 100; }
+.cabecalho .container { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+.logo { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: bold; color: var(--texto-marrom); }
+.menu { display: flex; gap: 25px; }
+.menu a { color: var(--texto-marrom); font-weight: 500; }
+.menu a:hover { color: var(--cor-principal); }
+.btn-menu { display: none; background: none; border: none; font-size: 1.5rem; color: var(--texto-marrom); cursor: pointer; }
+
+/* Botão */
+.botao { display: inline-block; background: var(--cor-principal); color: var(--texto-claro); padding: 12px 24px; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+.botao:hover { background: var(--cor-principal-escura); }
+
+/* Hero */
+.hero { padding: 140px 20px 80px; text-align: center; }
+.hero h1 { font-size: 3rem; margin-bottom: 10px; color: var(--texto-marrom); }
+.frase { font-size: 1.25rem; margin-bottom: 25px; font-style: italic; }
+
+/* Seções gerais */
+section { padding: 80px 20px; }
+section h2 { font-size: 2rem; margin-bottom: 15px; color: var(--texto-marrom); text-align: center; }
+section p { text-align: center; margin-bottom: 40px; max-width: 600px; margin: 0 auto 40px; }
+
+/* Sobre */
+.sobre { background: #f5efe3; }
+.sobre .container { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+.sobre p { text-align: left; flex: 1; min-width: 250px; margin: 0; }
+
+/* Cardápio */
+.cardapio { background: var(--fundo-creme); }
+.filtro-pilulas { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 35px; }
+.pilula { background: #fff; border: 1px solid var(--cinza-claro); color: var(--texto-marrom); padding: 8px 16px; border-radius: 20px; font-size: 0.95rem; cursor: pointer; }
+.pilula:hover { border-color: var(--cor-principal); }
+.pilula.ativa { background: var(--cor-principal); color: var(--texto-claro); border-color: var(--cor-principal); }
+.grade-pratos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+.cartao-prato { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+.cartao-prato.indisponivel { opacity: 0.6; }
+.foto-prato { width: 100%; height: 200px; object-fit: cover; display: block; }
+.conteudo-cartao { padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+.conteudo-cartao h3 { font-size: 1.1rem; margin: 0; }
+.descricao { font-size: 0.9rem; color: #665544; }
+.preco { font-weight: bold; color: var(--texto-marrom); margin-top: auto; }
+.destaque { font-size: 0.75rem; background: var(--destaque); color: #fff; padding: 2px 8px; border-radius: 10px; align-self: flex-start; }
+.disponibilidade { font-size: 0.8rem; margin-top: 6px; align-self: flex-start; }
+.disponibilidade.disponivel { color: #2e7d32; }
+.disponibilidade.indisponivel { color: var(--erro); }
+
+/* Reservas */
+.reservas { background: #f5efe3; }
+.reservas .container { max-width: 600px; }
+.campo { margin-bottom: 20px; }
+.campo label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--texto-marrom); }
+.obrigatorio { color: var(--erro); }
+.campo input, .campo select, .campo textarea { width: 100%; padding: 10px; border: 1px solid var(--cinza-claro); border-radius: 6px; font-size: 1rem; font-family: inherit; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: 2px solid var(--cor-principal); border-color: var(--cor-principal); }
+.campo textarea { resize: vertical; min-height: 80px; }
+.erro { color: var(--erro); font-size: 0.85rem; margin-top: 4px; display: block; }
+.campo.erro-campo input, .campo.erro-campo select, .campo.erro-campo textarea { border-color: var(--erro); }
+.confirmacao { background: #e8f5e9; border: 1px solid #2e7d32; border-radius: 8px; padding: 25px; text-align: center; margin-top: 20px; }
+.confirmacao h3 { color: #2e7d32; margin-bottom: 10px; }
+.confirmacao p { margin-bottom: 15px; }
+
+/* Contato */
+.contato { background: var(--fundo-creme); }
+.contato-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px; }
+.contato-item { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+.contato-item strong { display: block; margin-bottom: 10px; color: var(--cor-principal); }
+.contato-item ul { list-style: none; text-align: left; }
+.contato-item li { margin-bottom: 5px; }
+
+/* Rodapé */
+.rodape { background: var(--rodape-bg); color: var(--texto-claro); text-align: center; padding: 30px 20px; margin-top: 60px; }
+
+/* Responsividade */
+@media (max-width: 900px) { .grade-pratos { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) {
+  .menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--fundo-creme); border-top: 1px solid var(--cinza-claro); flex-direction: column; padding: 20px; gap: 15px; }
+  .menu.aberto { display: flex; }
+  .btn-menu { display: block; }
+  .grade-pratos { grid-template-columns: repeat(2, 1fr); }
+  .contato-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+  .grade-pratos { grid-template-columns: 1fr; }
+  .hero { padding: 120px 15px 60px; }
+}
